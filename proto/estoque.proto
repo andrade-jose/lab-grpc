@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package estoque;
+
+service EstoqueService {
+  rpc VerificarEstoque (ProdutoRequest) returns (EstoqueResponse);
+  rpc ListarProdutos (Empty) returns (ListaProdutosResponse);
+}
+
+message ProdutoRequest {
+  int32 produto_id = 1;
+}
+
+message EstoqueResponse {
+  int32 produto_id = 1;
+  string nome = 2;
+  bool disponivel = 3;
+  int32 quantidade = 4;
+}
+
+message ListaProdutosResponse {
+  repeated EstoqueResponse produtos = 1;
+}
+
+message Empty {}
